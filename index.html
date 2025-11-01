@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IB Programme Standards & Practices - Complete Guide</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 2.5em;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.2em;
+        margin-bottom: 20px;
+      }
+
+      .section-tabs {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .section-tab {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .section-tab:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      .section-tab.active {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+      }
+
+      .controls {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 18px;
+        font-size: 16px;
+        border: 2px solid #ddd;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+      }
+
+      .search-box:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 12px;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stat-label {
+        color: #666;
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      .filter-section {
+        margin-bottom: 20px;
+      }
+
+      .filter-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+        display: block;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .filter-btn {
+        padding: 10px 20px;
+        border: 2px solid #667eea;
+        background: white;
+        color: #667eea;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .filter-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+      }
+
+      .filter-btn.active {
+        background: #667eea;
+        color: white;
+        box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+      }
+
+      .programme-btn {
+        padding: 8px 16px;
+        border: 2px solid #764ba2;
+        background: white;
+        color: #764ba2;
+        border-radius: 18px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .programme-btn:hover {
+        background: #764ba2;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+      }
+
+      .programme-btn.active {
+        background: #764ba2;
+        color: white;
+        box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+      }
+
+      .quick-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .action-btn {
+        padding: 10px 20px;
+        background: #f0f0f0;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: #333;
+        transition: all 0.3s;
+      }
+
+      .action-btn:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+      }
+
+      .content {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .standard {
+        margin-bottom: 30px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+
+      .standard:hover {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .standard.hidden {
+        display: none;
+      }
+
+      .standard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s;
+      }
+
+      .standard-header:hover {
+        opacity: 0.95;
+      }
+
+      .standard-header h2 {
+        font-size: 1.6em;
+        margin-bottom: 5px;
+      }
+
+      .standard-code {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.3);
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.8em;
+        margin-left: 10px;
+      }
+
+      .toggle-icon {
+        font-size: 1.5em;
+        transition: transform 0.3s;
+      }
+
+      .standard-header.expanded .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .standard-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out;
+        background: #f9f9f9;
+      }
+
+      .standard-body.expanded {
+        max-height: 8000px;
+        transition: max-height 0.5s ease-in;
+      }
+
+      .practice {
+        padding: 25px;
+        margin: 20px;
+        background: white;
+        border-radius: 10px;
+        border-left: 5px solid #667eea;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .practice:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .practice h3 {
+        color: #667eea;
+        margin-bottom: 12px;
+        font-size: 1.3em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .practice-number {
+        background: #667eea;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8em;
+        font-weight: bold;
+      }
+
+      .practice-description {
+        color: #555;
+        font-style: italic;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+      }
+
+      .practice-item {
+        margin: 12px 0;
+        padding: 15px;
+        background: #fafafa;
+        border-radius: 8px;
+        border-left: 3px solid #764ba2;
+        transition: all 0.3s;
+      }
+
+      .practice-item:hover {
+        background: #f0f0f0;
+        transform: translateX(3px);
+      }
+
+      .practice-item strong {
+        color: #764ba2;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.05em;
+      }
+
+      .programme-specific {
+        margin-top: 20px;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          #fff9e6 0%,
+          #ffe4b3 50%,
+          #fff9e6 100%
+        );
+        border-radius: 8px;
+        border-left: 5px solid #ffa500;
+      }
+
+      .programme-specific h4 {
+        color: #ff8c00;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.1em;
+      }
+
+      .programme-tag {
+        display: inline-block;
+        padding: 5px 12px;
+        background: #764ba2;
+        color: white;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 8px;
+        margin-bottom: 5px;
+        box-shadow: 0 2px 5px rgba(118, 75, 162, 0.3);
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 60px;
+        color: #999;
+        font-size: 1.3em;
+      }
+
+      .no-results-icon {
+        font-size: 4em;
+        margin-bottom: 20px;
+      }
+
+      .section-description {
+        background: linear-gradient(135deg, #e0e7ff 0%, #e9d8ff 100%);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        border-left: 5px solid #667eea;
+      }
+
+      .section-description.purpose-description {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-left: 5px solid #f59e0b;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      }
+
+      .section-description h3 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .section-description p {
+        color: #555;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8em;
+        }
+
+        .section-tabs {
+          flex-direction: column;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .filter-buttons {
+          flex-direction: column;
+        }
+
+        .practice {
+          padding: 20px;
+          margin: 15px;
+        }
+      }
+
+      .highlight {
+        background-color: yellow;
+        padding: 2px 4px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎓 IB Programme Standards & Practices</h1>
+        <p>
+          Complete Interactive Guide - Purpose, Environment, Culture & Learning
+        </p>
+        <div class="section-tabs">
+          <button class="section-tab active" data-section="purpose">
+            🎯 Purpose
+          </button>
+          <button class="section-tab" data-section="environment">
+            🏛️ Environment
+          </button>
+          <button class="section-tab" data-section="culture">🌍 Culture</button>
+          <button class="section-tab" data-section="learning">
+            📖 Learning
+          </button>
+          <button class="section-tab" data-section="all">📚 View All</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input
+          type="text"
+          class="search-box"
+          id="searchBox"
+          placeholder="🔍 Search standards, practices, and requirements..."
+        />
+
+        <div class="stats" id="stats">
+          <div class="stat-item">
+            <div class="stat-number" id="sectionCount">4</div>
+            <div class="stat-label">Sections</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="standardCount">14</div>
+            <div class="stat-label">Standards</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="practiceCount">40</div>
+            <div class="stat-label">Practices</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="visibleCount">14</div>
+            <div class="stat-label">Visible</div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Filter by Standard:</span>
+          <div class="filter-buttons" id="standardFilters">
+            <button class="filter-btn active" data-filter="all">
+              All Standards
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Filter by Programme:</span>
+          <div class="filter-buttons">
+            <button class="programme-btn" data-programme="pyp">PYP</button>
+            <button class="programme-btn" data-programme="myp">MYP</button>
+            <button class="programme-btn" data-programme="dp">DP</button>
+            <button class="programme-btn" data-programme="cp">CP</button>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="action-btn" onclick="expandAll()">
+            ⬇️ Expand All
+          </button>
+          <button class="action-btn" onclick="collapseAll()">
+            ⬆️ Collapse All
+          </button>
+          <button class="action-btn" onclick="clearFilters()">
+            🔄 Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="content" id="content">
+        <!-- Standards will be dynamically inserted here -->
+      </div>
+    </div>
+
+    <script>
+      const data = {
+        purpose: {
+          title: "Purpose",
+          subtitle: "Sharing an important mission",
+          description:
+            "The IB's mission is central to its work with schools, governments and international organizations to develop challenging programmes of international education and rigorous assessment. The aim of all IB programmes is to develop internationally minded people who, recognizing their common humanity and shared guardianship of the planet, help to create a better and more peaceful world.",
+          standards: [
+            {
+              id: "purpose-standard",
+              code: "0101",
+              title: "Purpose",
+              subtitle:
+                "Schools implement IB programmes to develop inquiring, knowledgeable and caring young people who help to create a better and more peaceful world through intercultural understanding and respect.",
+              practices: [
+                {
+                  title: "Purpose 1: Articulating Purpose for Learning",
+                  description:
+                    "The governing body and school leaders articulate a purpose for learning that aligns with the IB's philosophy and mission.",
+                  items: [
+                    "Purpose 1.1: The school develops a mission, vision and strategy that reflect the IB mission and philosophy.",
+                    "Purpose 1.2: The school develops a mission, philosophy and/or strategy that includes a holistic approach to education that goes beyond academic development and encourages awareness beyond the individual and the immediate community.",
+                  ],
+                },
+                {
+                  title: "Purpose 2: Pedagogical Leadership",
+                  description:
+                    "The school's pedagogical leadership team embraces educational approaches that encourage students to become active, compassionate life-long learners.",
+                  items: [
+                    "Purpose 2.1: The pedagogical leadership team articulates a shared commitment to the IB's mission and philosophy.",
+                  ],
+                },
+                {
+                  title: "Purpose 3: IB Learner Profile",
+                  description:
+                    "The school community fosters internationally minded people who embody all attributes of the IB learner profile.",
+                  items: [
+                    "Purpose 3.1: The school ensures that the school community is aware of the IB learner profile and is committed to international-mindedness and its importance in embodying the IB mission.",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        environment: {
+          title: "Environment",
+          subtitle: "Providing essential structures, systems and resources",
+          description:
+            "The environment section focuses on the structures, systems, and resources that support IB programme implementation.",
+          standards: [
+            {
+              id: "leadership",
+              code: "0201",
+              title: "Leadership",
+              subtitle:
+                "Learning environments in IB World Schools are fostered through purposeful leadership.",
+              practices: [
+                {
+                  title: "Leadership 2: Programme Coordinator",
+                  description:
+                    "The school includes on its pedagogical leadership team an IB-trained programme coordinator who is empowered to facilitate successful programme implementation.",
+                  items: [
+                    "Leadership 2.1: The school appoints a programme coordinator with a job description, release time, necessary support, and an organizational position to facilitate curriculum and programme development.",
+                    "Leadership 2.2: The programme coordinator completes required professional development that is up to date with the most current version of the programme(s) under their responsibility.",
+                  ],
+                },
+                {
+                  title: "Leadership 3: Time for Learning and Teaching",
+                  description:
+                    "The school organizes time for learning and teaching that provides a broad, balanced and connected curriculum and serves the changing needs of its community.",
+                  items: [
+                    "Leadership 3.1: The school implements a schedule that allows for the requirements of the programme(s) to be met.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: The school implements a schedule that provides for the development of the required number of transdisciplinary units of inquiry.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school implements a schedule that provides for the minimum required teaching hours for each subject group.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 2: The school implements and reviews curriculum requirements as specified in programme documentation.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school implements and reviews a curriculum that is balanced so that students are provided a reasonable choice of subjects.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 2: The school implements a schedule that provides for the minimum required teaching hours for each standard level and higher level DP subject, and for theory of knowledge (TOK).",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 3: The school implements a schedule that provides for the delivery of the theory of knowledge course over two years for every student.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 4: The school implements a schedule that allows for regular CAS experiences and projects over at least 18 months for every student.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school implements a schedule that provides for the minimum required teaching hours for each standard level and higher level DP subject, and for the CP core.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 2: The school implements a schedule that provides for the delivery of the Personal and Professional Skills course over two years for every student.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 3: The school implements a schedule that allows for regular service learning experiences and projects over at least 18 months for every student.",
+                    },
+                  ],
+                },
+                {
+                  title: "Leadership 4: Systems and Processes",
+                  description:
+                    "The school implements and reviews systems and processes to improve the operation and sustainability of its IB programme(s).",
+                  items: [
+                    "Leadership 4.1: The school has systems and processes in place to document, share and store curriculum, policies and procedures that safeguard programme implementation.",
+                    "Leadership 4.2: The school captures and uses data that informs the operation and sustainability of the programmes(s).",
+                    "Leadership 4.3: The school captures and uses data that informs the quality of the implementation of the programme(s).",
+                    "Leadership 4.4: The school ensures that students and legal guardians are informed of the general characteristics of relevant programme(s) and how the school implements them.",
+                  ],
+                },
+                {
+                  title: "Leadership 5: Funding and Resources",
+                  description:
+                    "The school funds and allocates resources that sustain and further develop its IB programme(s).",
+                  items: [
+                    "Leadership 5.1: The school funds adequate resources to implement the programme(s) and meet programme requirements.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: The school allocates adequate resources to support collaborative planning amongst subject specialists and classroom teachers for transdisciplinary learning.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school allocates adequate resources for the provision of leadership for developing the curriculum in subject groups, planning approaches to learning, supporting student involvement in service as action, and implementing the personal or community project.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school allocates adequate resources and provides supervision for the creativity, activity and service core component, including designating a CAS coordinator.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 2: The school allocates adequate resources and provides supervision to support the extended essay core component, including designating an extended essay coordinator.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school allocates adequate resources and provides supervision for the service learning core component, including designating a service learning coordinator.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 2: The school allocates adequate resources and provides supervision to support the reflective project core component, including designating a reflective project coordinator.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 3: The school allocates adequate resources and provides supervision to implement the language development core component.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 4: The school allocates adequate resources to implement the personal and professional skills core component.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "student",
+              code: "0202",
+              title: "Student Support",
+              subtitle:
+                "Learning environments in IB World Schools support student success.",
+              practices: [
+                {
+                  title: "Student Support 1: Resources and Facilities",
+                  description:
+                    "The school provides relevant human, natural, built and virtual resources to implement its IB programme(s).",
+                  items: [
+                    "Student support 1.1: The school provides adequate resources and facilities in accordance with programme documentation.",
+                    "Student support 1.2: The school is responsible for its teachers meeting the local and legal requirements for the roles to which they are appointed.",
+                    "Student support 1.3: The school provides effective learning spaces and learning environments.",
+                    "Student support 1.4: The school provides technologies that facilitate effective communication with the IB community and ensure access to current resources that support engagement with local, national, international and global contexts.",
+                    "Student support 1.5: The school uses programme documentation to inform the use and/or design of learning spaces which allow for flexibility and collaboration.",
+                    "Student support 1.6: The school maintains a functioning and active library consisting of adequate combinations of people, places, collections and services that aid and extend learning and teaching.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1 (if applicable): The school complies with IB assessment requirements with regards to the security and administration of examination materials, and the provision and delivery of access arrangements.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school complies with IB assessment requirements with regards to the security and administration of examination materials, and the provision and delivery of access arrangements.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school complies with IB assessment requirements with regards to the security and administration of examination materials, and the provision and delivery of access arrangements.",
+                    },
+                  ],
+                },
+                {
+                  title: "Student Support 2: Learning Support",
+                  description:
+                    "The school identifies and provides appropriate learning support.",
+                  items: [
+                    "Student support 2.1: The school implements and reviews systems and processes to identify the needs of students.",
+                    "Student support 2.2: The school supports the identified needs of students, and evidences this support through planning, policy, and practice.",
+                    "Student support 2.3: The school provides staff, facilities and resources as outlined in their inclusion policy.",
+                    "Student support 2.4: The school demonstrates a commitment to make the most effective use of learning spaces and learning environments in ways that meet the needs of all students.",
+                  ],
+                },
+                {
+                  title: "Student Support 3: Well-Being",
+                  description:
+                    "The school fosters the social, emotional, and physical well-being of its students and teachers.",
+                  items: [
+                    "Student support 3.1: The school identifies and allocates spaces and resources to support the social, emotional, and physical well-being of its students and teachers.",
+                    "Student support 3.2: The school demonstrates in its systems, processes and policies attention to the social, emotional, and physical well-being of its students and teachers.",
+                    "Student support 3.3: The pedagogical leadership team and teachers support students' social, emotional and physical well-being.",
+                    "Student support 3.4: The school promotes open communication based on understanding and respect.",
+                  ],
+                },
+                {
+                  title: "Student Support 4: Guidance and Career Planning",
+                  description:
+                    "The school provides guidance and support that help students succeed in its IB programme(s) and plan for the next stage of their educational and/or career-related experiences.",
+                  items: [
+                    "Student support 4.1: The school implements and reviews systems and processes to provide advice and guidance to students on programme choices, careers and/or additional education opportunities as they move further in their learning.",
+                  ],
+                },
+                {
+                  title: "Student Support 5: Community Relationships",
+                  description:
+                    "The school builds relationships with the wider community that are a source of wisdom and expertise to strengthen the implementation of its IB programme(s).",
+                  items: [
+                    "Student support 5.1: The school identifies and uses a variety of human, virtual and physical resources in the wider community that aid and extend student learning.",
+                    "Student support 5.2: The school provides meaningful opportunities for legal guardians to contribute to the development and support of its programme(s).",
+                  ],
+                },
+              ],
+            },
+            {
+              id: "teacher",
+              code: "0203",
+              title: "Teacher Support",
+              subtitle:
+                "Learning environments in IB World Schools support and empower teachers.",
+              practices: [
+                {
+                  title: "Teacher Support 1: Current IB Resources",
+                  description:
+                    "The school ensures that teachers use current IB resources and regularly review their implementation of the programme.",
+                  items: [
+                    "Teacher support 1.1: The school ensures that all teachers have access to current and relevant IB content.",
+                    "Teacher support 1.2: The school demonstrates that teachers have used current and relevant programme documentation to implement the programme in their classroom teaching.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school ensures that learning and teaching reflect the current aims, objectives and implementation requirements of the curriculum.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school ensures that learning and teaching reflect the current aims, objectives and implementation requirements of the curriculum.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school ensures that learning and teaching reflect the current aims, objectives and implementation requirements of the curriculum.",
+                    },
+                  ],
+                },
+                {
+                  title: "Teacher Support 2: Professional Learning",
+                  description:
+                    "The school ensures that leadership and teachers participate in appropriate and timely professional learning to inform their practice.",
+                  items: [
+                    "Teacher support 2.1: The school complies with IB-mandated professional development requirements, as outlined in IB documentation.",
+                  ],
+                },
+                {
+                  title: "Teacher Support 3: Collaboration",
+                  description:
+                    "The school provides time and other resources for teachers to collaborate effectively in the implementation of IB programme(s).",
+                  items: [
+                    "Teacher support 3.1: The school allocates dedicated and scheduled and/or timetabled time for teachers' collaborative planning and reflection.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school allocates adequate time for teachers to collaborate and ensures that they use that time effectively to plan and implement the MYP in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school allocates adequate time and resources to plan for the integration of elements of the CP framework.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        culture: {
+          title: "Culture",
+          subtitle: "Creating positive school cultures",
+          description:
+            "School culture refers to the written and unwritten rules that define how a school functions. It also encompasses personal and collective well-being, the effective utilization of physical and human resources, and the extent to which a school acknowledges and celebrates diversity.",
+          standards: [
+            {
+              id: "culture-policy",
+              code: "0301",
+              title: "Culture through Policy Implementation",
+              subtitle:
+                "Schools develop, implement, communicate and review effective policies that help to create a school culture in which IB philosophy can thrive.",
+              practices: [
+                {
+                  title: "Culture 1: Access to IB Education",
+                  description:
+                    "The school secures access to an IB education for the broadest possible range of students.",
+                  items: [
+                    "Culture 1.1: The school implements and reviews an access and/or admissions policy that clearly describes the conditions for participation in the school's programme(s).",
+                    "Culture 1.2: The school provides relevant support materials, resources and structures to promote access to the school's programme(s) for as many students as reasonable.",
+                    "Culture 1.3: The school provides opportunities to access the programme(s) for the broadest possible range of students.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: The school articulates and demonstrates the PYP to include all students, regardless of learner variability, unless the school's regulatory environment precludes full enrollment and requires the school offer the relevant national or state/provincial curriculum to certain students.",
+                    },
+                    {
+                      programme: "PYP",
+                      text: "PYP 2: The school implements the PYP across all early years and/or primary grade levels offered at the school.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school monitors and evaluates its efforts to provide students with equal opportunities to undertake the MYP.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school provides for the full DP, ensures that some of its students attempt the full diploma, then monitors and evaluates its efforts to provide students with equal opportunities to undertake the full diploma.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 2: The school implements and reviews strategies to encourage students to pursue the full IB diploma.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school monitors and evaluates its efforts to provide students equal opportunities to undertake the CP, and implements strategies to encourage students to pursue the full CP.",
+                    },
+                  ],
+                },
+                {
+                  title: "Culture 2: Inclusion Policy",
+                  description:
+                    "The school implements, communicates and regularly reviews an inclusion policy that creates cultures that support all students to reach their full potential.",
+                  items: [
+                    "Culture 2.1: The school implements and reviews an inclusion policy that meets IB guidelines.",
+                    "Culture 2.2: The school identifies in its inclusion policy all of its legal requirements and outlines the school's structures and processes for compliance.",
+                    "Culture 2.3: The school describes in its inclusion policy the rights and responsibilities of all members of the school community and clearly states the school's vision for implementing inclusive programmes.",
+                  ],
+                },
+                {
+                  title: "Culture 3: Academic Integrity Policy",
+                  description:
+                    "The school implements, communicates and regularly reviews an academic integrity policy that creates cultures of ethical academic practice.",
+                  items: [
+                    "Culture 3.1: The school implements and reviews an academic integrity policy that makes the school's philosophy clear and is aligned with IB guidelines.",
+                    "Culture 3.2: The school clearly describes in its academic integrity policy the rights and responsibilities of all members of the school community, what constitutes good practice and misconduct, and the actions that are to be taken if there are transgressions.",
+                    "Culture 3.3: The school articulates responsibilities for teaching a variety of practices related to academic integrity, and reflects its five fundamentals: honesty, trust, fairness, respect and responsibility.",
+                    "Culture 3.4: The school ensures that relevant support materials, resources and structures related to the academic integrity policy are implemented.",
+                    "Culture 3.5: The school monitors and evaluates the impact of the academic integrity policy to ensure that it regularly informs learning and teaching across the curriculum and that school's procedures are transparent, fair and consistent.",
+                  ],
+                },
+                {
+                  title: "Culture 4: Language Policy",
+                  description:
+                    "The school implements, communicates and regularly reviews a language policy that helps to foster intercultural understanding through communicating in a variety of ways in more than one language.",
+                  items: [
+                    "Culture 4.1: The school implements and reviews a language policy that is aligned with IB language policy guidelines.",
+                    "Culture 4.2: The school describes in its language policy the way that the school recognizes multilingualism as a fact, a right and a resource for learning.",
+                    "Culture 4.3: The school identifies in its language policy a variety of physical and virtual resources used to facilitate language development.",
+                    "Culture 4.4: The school clearly describes in its language policy the rights and responsibilities of all members of the school community and what constitutes good practice within the school context.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: The school ensures that students learn a language in addition to the language of instruction (at least from the age of seven). Multilingual programmes, where students are learning in at least two languages, can but are not required to offer additional languages.",
+                    },
+                  ],
+                },
+                {
+                  title: "Culture 5: Assessment Policy",
+                  description:
+                    "The school implements, communicates and regularly reviews an assessment policy or policies to help create a culture of continuous learning and growth.",
+                  items: [
+                    "Culture 5.1: The school implements and reviews an assessment policy that makes the school's philosophy clear and is aligned with the IB philosophy concerning learning and assessment.",
+                    "Culture 5.2: The school identifies in its assessment policy all necessary local and IB requirements, and outlines how the school is adhering to these requirements.",
+                    "Culture 5.3: The school describes in its assessment policy the rights and responsibilities of all members of the school community and clearly states what constitutes good assessment practice.",
+                    "Culture 5.4: The school ensures relevant support materials, resources and processes are implemented for fair and valid assessment.",
+                    "Culture 5.5: The school describes in its assessment policy the value of assessment for continuous learning and growth.",
+                  ],
+                },
+                {
+                  title: "Culture 6: Cohesive IB Policies",
+                  description:
+                    "The school implements, communicates and regularly reviews its IB-mandated policies to ensure they are cohesive and reflect IB philosophy.",
+                  items: [
+                    "Culture 6.1: The school implements processes with consideration of the relationship between its IB-mandated policies.",
+                    "Culture 6.2: The school documents its IB-mandated policies and communicates them to the school community.",
+                    "Culture 6.3: The school considers physical and virtual spaces in all of its IB-mandated policies.",
+                    "Culture 6.4: The school articulates a planned integration of human, natural, built or virtual resources in all of its IB-mandated policies.",
+                    "Culture 6.5: The school considers the Learner Profile in all of its IB-mandated policies.",
+                    "Culture 6.6: The school considers international-mindedness in all of its IB-mandated policies.",
+                    "Culture 6.7: The pedagogical leadership team uses the school's IB-mandated policies in decision-making and curriculum development.",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        learning: {
+          title: "Learning",
+          subtitle: "Ensuring effective education",
+          description:
+            "The learning section focuses on curriculum coherence, student development as lifelong learners, and effective approaches to teaching and assessment.",
+          standards: [
+            {
+              id: "coherent-curriculum",
+              code: "0401",
+              title: "Coherent Curriculum",
+              subtitle:
+                "IB World Schools aim to offer a curriculum grounded in IB philosophy and design.",
+              practices: [
+                {
+                  title: "Coherent Curriculum 2: Collaborative Planning",
+                  description:
+                    "Teachers collaborate to plan, deliver and regularly review the curriculum and its implementation.",
+                  items: [
+                    "Coherent curriculum 2.2: Teachers plan and reflect collaboratively to consider connections and relationships between different areas, and reinforce shared concepts, content and skills.",
+                    "Coherent curriculum 2.3: Teachers use human, physical and virtual resources to aid and extend their collaboration.",
+                    "Coherent curriculum 2.4: Teachers use collaborative planning and reflection to address the elements of an IB education.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers use the PYP planner template(s) or otherwise document the way that they use the PYP planning process to collaboratively design, plan and deliver the programme.",
+                    },
+                    {
+                      programme: "PYP",
+                      text: "PYP 2: The school demonstrates a commitment to transdisciplinary learning by ensuring that the programme of inquiry is collaboratively designed, planned and facilitated between the classroom teacher and specialist teachers to deliver the subjects included in each unit of inquiry.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school provides opportunities for teachers to use collaborative planning and reflection to develop interdisciplinary understanding.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 2: Teachers use the MYP planning process to collaboratively design, plan, deliver and document student inquiry.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school provides opportunities for teachers to use collaborative planning and reflection to integrate theory of knowledge into each subject.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school provides opportunities for the IB teachers to collaborate with the career-related studies (CRS) staff to ensure balance and articulation of the students' full educational experience.",
+                    },
+                  ],
+                },
+                {
+                  title:
+                    "Coherent Curriculum 3: Curriculum Development and Review",
+                  description:
+                    "The school develops, regularly reviews and shares its curriculum in ways that explicitly engage the school community.",
+                  items: [
+                    "Coherent curriculum 3.1: The school informs the school community of ongoing developments in the programme(s) and incorporates these into curriculum development.",
+                    "Coherent curriculum 3.2: The school ensures that all teachers and pedagogical leadership teams have access to relevant communities that support the development of the programme(s).",
+                    "Coherent curriculum 3.3: The school reviews IB requirements for learning, teaching and assessment, and communicates them to the school community.",
+                    "Coherent curriculum 3.4: The school regularly reviews required and supporting IB content.",
+                    "Coherent curriculum 3.5: The school ensures the curriculum is up to date and clearly communicated to the school community.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers follow the MYP review cycles and associated IB communications.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: Teachers follow the DP review cycles and associated IB communications.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: Teachers follow the DP and CP review cycles and associated IB communications.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "lifelong-learners",
+              code: "0402",
+              title: "Students as Lifelong Learners",
+              subtitle:
+                "Learning in IB schools aims to develop students ready for further education and life beyond the classroom.",
+              practices: [
+                {
+                  title: "Lifelong Learners 1: Skill Development",
+                  description:
+                    "Students actively develop thinking, research, communication, social and self-management skills.",
+                  items: [
+                    "Lifelong learners 1.1: The school implements and reviews the development of the IB's approaches to learning.",
+                    "Lifelong learners 1.2: The school implements and reviews processes that actively engage students in their own learning.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 2: IB Learner Profile",
+                  description:
+                    "Students demonstrate and reflect on their continued development of the IB learner profile attributes.",
+                  items: [
+                    "Lifelong learners 2.1: Students understand the learner profile and can reflect on it effectively.",
+                    "Lifelong learners 2.2: Teachers provide students with opportunities in the curriculum to reflect on the growth and demonstration of their learner profile attributes.",
+                    "Lifelong learners 2.3: Students understand the connections between the IB learner profile and international-mindedness.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 3: Collaboration and Relationships",
+                  description:
+                    "Students identify and foster healthy relationships, an understanding of shared responsibility, and the ability to collaborate effectively.",
+                  items: [
+                    "Lifelong learners 3.1: Students and teachers engage in learning experiences that are designed to include opportunities for students to collaborate.",
+                    "Lifelong learners 3.2: The school demonstrates that collaboration and effective relationship building are featured explicitly within the curriculum.",
+                    "Lifelong learners 3.3: Pedagogical leaders provide opportunities for student voice to be represented in the school.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 4: Ethical Judgments",
+                  description:
+                    "Students grow in their ability to make informed, reasoned, ethical judgments.",
+                  items: [
+                    "Lifelong learners 4.1: Students and teachers comply with IB academic integrity guidelines.",
+                    "Lifelong learners 4.2: Students and teachers acknowledge the intellectual property of others when producing work.",
+                    "Lifelong learners 4.3: The school provides support and guidance for students on acknowledging the work of others, including guidance on citation and referencing.",
+                    "Lifelong learners 4.4: Teachers discuss with students the significance and importance of producing authentic and original work.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 5: Service and Action",
+                  description:
+                    "Students exercise the flexibility, perseverance and confidence they need to bring about positive change in the wider community and beyond.",
+                  items: [
+                    "Lifelong learners 5.1: The school provides opportunities for students to directly apply their learning by taking action.",
+                    "Lifelong learners 5.2: Students demonstrate a commitment to service with and for the community throughout their learning, in accordance with programme documentation.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Students take opportunities to develop, act and reflect on MYP learning outcomes for service in each year of the programme.",
+                    },
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 6: Ownership of Learning",
+                  description:
+                    "Students take ownership of their learning by setting challenging goals and pursuing personal inquiries.",
+                  items: [
+                    "Lifelong learners 6.1: Students take opportunities to develop personal learning goals.",
+                    "Lifelong learners 6.2: Students take opportunities to ask questions and pursue personal inquiries and actions.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Students participate in the exhibition in the final year of the PYP, except in schools that exclusively offer the early years.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school provides opportunities for students to take ownership of their learning through the personal project and community project.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school provides opportunities for students to take ownership of their learning through the DP core.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school provides opportunities for students to take ownership of their learning through the CP core.",
+                    },
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 7: Personal and Cultural Identity",
+                  description:
+                    "Students pursue opportunities to explore and develop their personal and cultural identities.",
+                  items: [
+                    "Lifelong learners 7.1: The school provides opportunities for students to explore and develop their personal and cultural identities.",
+                    "Lifelong learners 7.2: The school community affirms individual student identity through learning and teaching.",
+                    "Lifelong learners 7.3: Students take opportunities to develop their language profiles.",
+                  ],
+                },
+              ],
+            },
+            {
+              id: "approaches-teaching",
+              code: "0403",
+              title: "Approaches to Teaching",
+              subtitle:
+                "IB programmes encourage approaches to teaching that create learning experiences that are shown to be meaningful to the school community.",
+              practices: [
+                {
+                  title:
+                    "Approaches to Teaching 1: Inquiry, Action and Reflection",
+                  description:
+                    "Teachers use inquiry, action and reflection to develop natural curiosity in students.",
+                  items: [
+                    "Approaches to teaching 1.1: Teachers use inquiry-based teaching strategies and learning engagements.",
+                    "Approaches to teaching 1.2: The school monitors and evaluates inquiry-based teaching strategies and learning engagements.",
+                    "Approaches to teaching 1.3: The school provides opportunities for students to actively engage in interactive and exploratory learning environments and/or play in accordance with programme documentation.",
+                    "Approaches to teaching 1.4: Teachers encourage student choice in appropriate places in the curriculum.",
+                    "Approaches to teaching 1.5: Teachers facilitate student exploration of their personal interests and ideas.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 2: Conceptual Understanding",
+                  description:
+                    "Teachers focus on conceptual understanding to support students in developing their ideas.",
+                  items: [
+                    "Approaches to teaching 2.1: Teachers demonstrate strategies focused on conceptual understanding.",
+                    "Approaches to teaching 2.2: Teachers plan and facilitate learning experiences through which students can develop their own conceptual understandings.",
+                    "Approaches to teaching 2.3: Students take opportunities to explore and develop their own conceptual understandings in appropriate places in the curriculum.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 3: Local and Global Contexts",
+                  description:
+                    "Teachers use local and global contexts to establish the relevance of the curriculum.",
+                  items: [
+                    "Approaches to teaching 3.1: Teachers ensure that there are clear examples of connections to local and global contexts in the curriculum.",
+                    "Approaches to teaching 3.2: Teachers encourage students to transfer their conceptual understandings to unfamiliar contexts.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 4: Collaboration",
+                  description:
+                    "Teachers promote effective relationships and purposeful collaboration to create a positive and dynamic learning community.",
+                  items: [
+                    "Approaches to teaching 4.1: Teachers collaborate to ensure a holistic and coherent learning experience for students in accordance with programme documentation.",
+                    "Approaches to teaching 4.2: Students collaborate with teachers and peers to plan, demonstrate, and assess their own learning.",
+                    "Approaches to teaching 4.3: The school provides opportunities for students to collaborate based on their strengths and abilities.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers use flexible grouping of students to maximize learning, ensure student well-being, and provide a variety of opportunities for collaboration.",
+                    },
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 5: Differentiation",
+                  description:
+                    "Teachers remove barriers to learning to enable every student to develop, pursue and achieve challenging personal learning goals.",
+                  items: [
+                    "Approaches to teaching 5.1: Teachers consider learner variability when planning students' personal learning goals.",
+                    "Approaches to teaching 5.2: Teachers integrate prior knowledge into the curriculum to aid and extend learning for all students.",
+                    "Approaches to teaching 5.3: Teachers use IB-mandated policies to support students.",
+                    "Approaches to teaching 5.4: Teachers support language development with consideration for the language profiles of students.",
+                    "Approaches to teaching 5.5: Teachers use multiple technologies to aid and extend learning and teaching.",
+                  ],
+                },
+              ],
+            },
+            {
+              id: "approaches-assessment",
+              code: "0404",
+              title: "Approaches to Assessment",
+              subtitle:
+                "Learning, teaching, and assessment effectively inform and influence one another.",
+              practices: [
+                {
+                  title: "Approaches to Assessment 1: Feedback",
+                  description:
+                    "Students and teachers use feedback to improve learning, teaching and assessment.",
+                  items: [
+                    "Approaches to assessment 1.1: Students and teachers use feedback to support stated outcomes and expectations, in accordance with IB philosophy and assessment documentation.",
+                    "Approaches to assessment 1.2: The school uses specific and constructive school-based reporting to provide students and teachers with information that can be used to improve learning, teaching and assessment.",
+                  ],
+                },
+                {
+                  title: "Approaches to Assessment 2: Assessment Methods",
+                  description:
+                    "The school uses assessment methods that are varied and fit-for-purpose for the curriculum and stated learning outcomes and objectives.",
+                  items: [
+                    "Approaches to assessment 2.1: Teachers use a variety of assessment methods that are connected to stated learning objectives and outcomes.",
+                    "Approaches to assessment 2.2: The school demonstrates that assessment practices are formed around conceptual learning.",
+                    "Approaches to assessment 2.3: The school ensures that from the time of enrollment students and legal guardians are aware of and have access to documentation describing the relevant programme regulations and requirements regarding assessment.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers document and analyse student learning over time to design learning experiences based on data.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers plan and design the assessment of student learning based on the criteria and procedures in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 2: The school records criterion level totals and submits MYP personal projects for IB moderation in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school uses the objectives and assessment tools for each subject, and component of the DP core, to build summative assessments of student learning.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 2: The school records and submits IB-validated assessments for the components of the DP core in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school uses the objectives and assessment tools for each DP subject, and component of the CP core, to build summative assessments of student learning.",
+                    },
+                  ],
+                },
+                {
+                  title:
+                    "Approaches to Assessment 3: Assessment Administration",
+                  description:
+                    "The school administrates assessment consistently, fairly, inclusively and transparently.",
+                  items: [
+                    "Approaches to assessment 3.1: The school administrates assessment in accordance with IB rules, regulations, and/or relevant programme documentation.",
+                    "Approaches to assessment 3.2: The school regularly reviews and ensures compliance with all access arrangements.",
+                    "Approaches to assessment 3.3: The school ensures that external reporting and/or predictions are as accurate as possible, and are appropriately designed for the contexts in which they are required.",
+                    "Approaches to assessment 3.4: The school implements, communicates and regularly reviews consistent and fair systems and processes for reporting student progress and handling appeals or challenges.",
+                    "Approaches to assessment 3.5: The school monitors and evaluates the delivery of assessments to ensure that they are as seamless as reasonable.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1 (if applicable): The school communicates accurate and honest predicted grades for MYP on-screen examination subjects to the IB.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school communicates forecasted grades to institutions (such as those to higher education institutions) and predicted grades to the IB, in ways that value academic integrity and reflect as much accuracy as possible.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school communicates forecasted grades to institutions (such as those to higher education institutions) and predicted grades to the IB, in ways that value academic integrity and reflect as much accuracy as possible.",
+                    },
+                  ],
+                },
+                {
+                  title: "Approaches to Assessment 4: Consolidating Learning",
+                  description:
+                    "Students take opportunities to consolidate their learning through assessment.",
+                  items: [
+                    "Approaches to assessment 4.1: The school provides students with opportunities to consolidate their learning through a variety of assessments.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: All students in MYP Year 5 complete the personal project, and all students finishing the programme in Year 3 or 4 complete the community project.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school ensures that students submit the extended essay toward the end of the DP, and focuses on providing students with opportunities to engage in topics of their own choice.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school records and submits required IB-validated assessments and the evidence of completion of the components of the CP core in accordance with programme documentation.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        learning: {
+          title: "Learning",
+          subtitle: "Ensuring effective education",
+          description:
+            "Learning in IB schools aims to develop students ready for further education and life beyond the classroom.",
+          standards: [
+            {
+              id: "coherent-curriculum",
+              code: "0401",
+              title: "Coherent Curriculum",
+              subtitle:
+                "IB programmes frame the curriculum in a way that is intentionally designed and promotes meaningful learning.",
+              practices: [
+                {
+                  title: "Coherent Curriculum 2: Collaborative Planning",
+                  description:
+                    "Teachers and pedagogical leadership teams actively engage in collaborative planning and reflection.",
+                  items: [
+                    "Coherent curriculum 2.2: Teachers plan and reflect collaboratively to consider connections and relationships between different areas, and reinforce shared concepts, content and skills.",
+                    "Coherent curriculum 2.3: Teachers use human, physical and virtual resources to aid and extend their collaboration.",
+                    "Coherent curriculum 2.4: Teachers use collaborative planning and reflection to address the elements of an IB education.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers use the PYP planner template(s) or otherwise document the way that they use the PYP planning process to collaboratively design, plan and deliver the programme.",
+                    },
+                    {
+                      programme: "PYP",
+                      text: "PYP 2: The school demonstrates a commitment to transdisciplinary learning by ensuring that the programme of inquiry is collaboratively designed, planned and facilitated between the classroom teacher and specialist teachers to deliver the subjects included in each unit of inquiry.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school provides opportunities for teachers to use collaborative planning and reflection to develop interdisciplinary understanding.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 2: Teachers use the MYP planning process to collaboratively design, plan, deliver and document student inquiry.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school provides opportunities for teachers to use collaborative planning and reflection to integrate theory of knowledge into each subject.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school provides opportunities for the IB teachers to collaborate with the career-related studies (CRS) staff to ensure balance and articulation of the students' full educational experience.",
+                    },
+                  ],
+                },
+                {
+                  title: "Coherent Curriculum 3: Curriculum Development",
+                  description:
+                    "The school develops, regularly reviews and shares its curriculum in ways that explicitly engage the school community.",
+                  items: [
+                    "Coherent curriculum 3.1: The school informs the school community of ongoing developments in the programme(s) and incorporates these into curriculum development.",
+                    "Coherent curriculum 3.2: The school ensures that all teachers and pedagogical leadership teams have access to relevant communities that support the development of the programme(s).",
+                    "Coherent curriculum 3.3: The school reviews IB requirements for learning, teaching and assessment, and communicates them to the school community.",
+                    "Coherent curriculum 3.4: The school regularly reviews required and supporting IB content.",
+                    "Coherent curriculum 3.5: The school ensures the curriculum is up to date and clearly communicated to the school community.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers follow the MYP review cycles and associated IB communications.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: Teachers follow the DP review cycles and associated IB communications.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: Teachers follow the DP and CP review cycles and associated IB communications.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "lifelong-learners",
+              code: "0402",
+              title: "Students as Lifelong Learners",
+              subtitle:
+                "Learning in IB schools aims to develop students ready for further education and life beyond the classroom.",
+              practices: [
+                {
+                  title: "Lifelong Learners 1: Skills Development",
+                  description:
+                    "Students actively develop thinking, research, communication, social and self-management skills.",
+                  items: [
+                    "Lifelong learners 1.1: The school implements and reviews the development of the IB's approaches to learning.",
+                    "Lifelong learners 1.2: The school implements and reviews processes that actively engage students in their own learning.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 2: Learner Profile",
+                  description:
+                    "Students demonstrate and reflect on their continued development of the IB learner profile attributes.",
+                  items: [
+                    "Lifelong learners 2.1: Students understand the learner profile and can reflect on it effectively.",
+                    "Lifelong learners 2.2: Teachers provide students with opportunities in the curriculum to reflect on the growth and demonstration of their learner profile attributes.",
+                    "Lifelong learners 2.3: Students understand the connections between the IB learner profile and international-mindedness.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 3: Collaboration",
+                  description:
+                    "Students identify and foster healthy relationships, an understanding of shared responsibility, and the ability to collaborate effectively.",
+                  items: [
+                    "Lifelong learners 3.1: Students and teachers engage in learning experiences that are designed to include opportunities for students to collaborate.",
+                    "Lifelong learners 3.2: The school demonstrates that collaboration and effective relationship building are featured explicitly within the curriculum.",
+                    "Lifelong learners 3.3: Pedagogical leaders provide opportunities for student voice to be represented in the school.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 4: Ethical Judgments",
+                  description:
+                    "Students grow in their ability to make informed, reasoned, ethical judgments.",
+                  items: [
+                    "Lifelong learners 4.1: Students and teachers comply with IB academic integrity guidelines.",
+                    "Lifelong learners 4.2: Students and teachers acknowledge the intellectual property of others when producing work.",
+                    "Lifelong learners 4.3: The school provides support and guidance for students on acknowledging the work of others, including guidance on citation and referencing.",
+                    "Lifelong learners 4.4: Teachers discuss with students the significance and importance of producing authentic and original work.",
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 5: Action and Service",
+                  description:
+                    "Students exercise the flexibility, perseverance and confidence they need to bring about positive change in the wider community and beyond.",
+                  items: [
+                    "Lifelong learners 5.1: The school provides opportunities for students to directly apply their learning by taking action.",
+                    "Lifelong learners 5.2: Students demonstrate a commitment to service with and for the community throughout their learning, in accordance with programme documentation.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Students take opportunities to develop, act and reflect on MYP learning outcomes for service in each year of the programme.",
+                    },
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 6: Personal Ownership",
+                  description:
+                    "Students take ownership of their learning by setting challenging goals and pursuing personal inquiries.",
+                  items: [
+                    "Lifelong learners 6.1: Students take opportunities to develop personal learning goals.",
+                    "Lifelong learners 6.2: Students take opportunities to ask questions and pursue personal inquiries and actions.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Students participate in the exhibition in the final year of the PYP, except in schools that exclusively offer the early years.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: The school provides opportunities for students to take ownership of their learning through the personal project and community project.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school provides opportunities for students to take ownership of their learning through the DP core.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school provides opportunities for students to take ownership of their learning through the CP core.",
+                    },
+                  ],
+                },
+                {
+                  title: "Lifelong Learners 7: Identity Development",
+                  description:
+                    "Students pursue opportunities to explore and develop their personal and cultural identities.",
+                  items: [
+                    "Lifelong learners 7.1: The school provides opportunities for students to explore and develop their personal and cultural identities.",
+                    "Lifelong learners 7.2: The school community affirms individual student identity through learning and teaching.",
+                    "Lifelong learners 7.3: Students take opportunities to develop their language profiles.",
+                  ],
+                },
+              ],
+            },
+            {
+              id: "approaches-teaching",
+              code: "0403",
+              title: "Approaches to Teaching",
+              subtitle:
+                "IB programmes encourage approaches to teaching that create learning experiences that are shown to be meaningful to the school community.",
+              practices: [
+                {
+                  title: "Approaches to Teaching 1: Inquiry and Reflection",
+                  description:
+                    "Teachers use inquiry, action and reflection to develop natural curiosity in students.",
+                  items: [
+                    "Approaches to teaching 1.1: Teachers use inquiry-based teaching strategies and learning engagements.",
+                    "Approaches to teaching 1.2: The school monitors and evaluates inquiry-based teaching strategies and learning engagements.",
+                    "Approaches to teaching 1.3: The school provides opportunities for students to actively engage in interactive and exploratory learning environments and/or play in accordance with programme documentation.",
+                    "Approaches to teaching 1.4: Teachers encourage student choice in appropriate places in the curriculum.",
+                    "Approaches to teaching 1.5: Teachers facilitate student exploration of their personal interests and ideas.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 2: Conceptual Understanding",
+                  description:
+                    "Teachers focus on conceptual understanding to support students in developing their ideas.",
+                  items: [
+                    "Approaches to teaching 2.1: Teachers demonstrate strategies focused on conceptual understanding.",
+                    "Approaches to teaching 2.2: Teachers plan and facilitate learning experiences through which students can develop their own conceptual understandings.",
+                    "Approaches to teaching 2.3: Students take opportunities to explore and develop their own conceptual understandings in appropriate places in the curriculum.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 3: Local and Global Contexts",
+                  description:
+                    "Teachers use local and global contexts to establish the relevance of the curriculum.",
+                  items: [
+                    "Approaches to teaching 3.1: Teachers ensure that there are clear examples of connections to local and global contexts in the curriculum.",
+                    "Approaches to teaching 3.2: Teachers encourage students to transfer their conceptual understandings to unfamiliar contexts.",
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 4: Collaboration",
+                  description:
+                    "Teachers promote effective relationships and purposeful collaboration to create a positive and dynamic learning community.",
+                  items: [
+                    "Approaches to teaching 4.1: Teachers collaborate to ensure a holistic and coherent learning experience for students in accordance with programme documentation.",
+                    "Approaches to teaching 4.2: Students collaborate with teachers and peers to plan, demonstrate, and assess their own learning.",
+                    "Approaches to teaching 4.3: The school provides opportunities for students to collaborate based on their strengths and abilities.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers use flexible grouping of students to maximize learning, ensure student well-being, and provide a variety of opportunities for collaboration.",
+                    },
+                  ],
+                },
+                {
+                  title: "Approaches to Teaching 5: Removing Barriers",
+                  description:
+                    "Teachers remove barriers to learning to enable every student to develop, pursue and achieve challenging personal learning goals.",
+                  items: [
+                    "Approaches to teaching 5.1: Teachers consider learner variability when planning students' personal learning goals.",
+                    "Approaches to teaching 5.2: Teachers integrate prior knowledge into the curriculum to aid and extend learning for all students.",
+                    "Approaches to teaching 5.3: Teachers use IB-mandated policies to support students.",
+                    "Approaches to teaching 5.4: Teachers support language development with consideration for the language profiles of students.",
+                    "Approaches to teaching 5.5: Teachers use multiple technologies to aid and extend learning and teaching.",
+                  ],
+                },
+              ],
+            },
+            {
+              id: "approaches-assessment",
+              code: "0404",
+              title: "Approaches to Assessment",
+              subtitle:
+                "Learning, teaching, and assessment effectively inform and influence one another.",
+              practices: [
+                {
+                  title: "Approaches to Assessment 1: Feedback",
+                  description:
+                    "Students and teachers use feedback to improve learning, teaching and assessment.",
+                  items: [
+                    "Approaches to assessment 1.1: Students and teachers use feedback to support stated outcomes and expectations, in accordance with IB philosophy and assessment documentation.",
+                    "Approaches to assessment 1.2: The school uses specific and constructive school-based reporting to provide students and teachers with information that can be used to improve learning, teaching and assessment.",
+                  ],
+                },
+                {
+                  title: "Approaches to Assessment 2: Varied Methods",
+                  description:
+                    "The school uses assessment methods that are varied and fit-for-purpose for the curriculum and stated learning outcomes and objectives.",
+                  items: [
+                    "Approaches to assessment 2.1: Teachers use a variety of assessment methods that are connected to stated learning objectives and outcomes.",
+                    "Approaches to assessment 2.2: The school demonstrates that assessment practices are formed around conceptual learning.",
+                    "Approaches to assessment 2.3: The school ensures that from the time of enrollment students and legal guardians are aware of and have access to documentation describing the relevant programme regulations and requirements regarding assessment.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "PYP",
+                      text: "PYP 1: Teachers document and analyse student learning over time to design learning experiences based on data.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers plan and design the assessment of student learning based on the criteria and procedures in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 2: The school records criterion level totals and submits MYP personal projects for IB moderation in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school uses the objectives and assessment tools for each subject, and component of the DP core, to build summative assessments of student learning.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 2: The school records and submits IB-validated assessments for the components of the DP core in accordance with programme documentation.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school uses the objectives and assessment tools for each DP subject, and component of the CP core, to build summative assessments of student learning.",
+                    },
+                  ],
+                },
+                {
+                  title: "Approaches to Assessment 3: Fair Administration",
+                  description:
+                    "The school administrates assessment consistently, fairly, inclusively and transparently.",
+                  items: [
+                    "Approaches to assessment 3.1: The school administrates assessment in accordance with IB rules, regulations, and/or relevant programme documentation.",
+                    "Approaches to assessment 3.2: The school regularly reviews and ensures compliance with all access arrangements.",
+                    "Approaches to assessment 3.3: The school ensures that external reporting and/or predictions are as accurate as possible, and are appropriately designed for the contexts in which they are required.",
+                    "Approaches to assessment 3.4: The school implements, communicates and regularly reviews consistent and fair systems and processes for reporting student progress and handling appeals or challenges.",
+                    "Approaches to assessment 3.5: The school monitors and evaluates the delivery of assessments to ensure that they are as seamless as reasonable.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "MYP",
+                      text: "MYP 1 (if applicable): The school communicates accurate and honest predicted grades for MYP on-screen examination subjects to the IB.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school communicates forecasted grades to institutions (such as those to higher education institutions) and predicted grades to the IB, in ways that value academic integrity and reflect as much accuracy as possible.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: Teachers standardize their assessment of student work to ensure reliable results in accordance with IB guidelines.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school communicates forecasted grades to institutions (such as those to higher education institutions) and predicted grades to the IB, in ways that value academic integrity and reflect as much accuracy as possible.",
+                    },
+                  ],
+                },
+                {
+                  title: "Approaches to Assessment 4: Consolidating Learning",
+                  description:
+                    "Students take opportunities to consolidate their learning through assessment.",
+                  items: [
+                    "Approaches to assessment 4.1: The school provides students with opportunities to consolidate their learning through a variety of assessments.",
+                  ],
+                  programmeSpecific: [
+                    {
+                      programme: "MYP",
+                      text: "MYP 1: All students in MYP Year 5 complete the personal project, and all students finishing the programme in Year 3 or 4 complete the community project.",
+                    },
+                    {
+                      programme: "DP",
+                      text: "DP 1: The school ensures that students submit the extended essay toward the end of the DP, and focuses on providing students with opportunities to engage in topics of their own choice.",
+                    },
+                    {
+                      programme: "CP",
+                      text: "CP 1: The school records and submits required IB-validated assessments and the evidence of completion of the components of the CP core in accordance with programme documentation.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      };
+
+      let currentSection = "purpose";
+      let currentFilter = "all";
+      let activeProgrammes = new Set();
+      let searchTerm = "";
+
+      function renderContent() {
+        const content = document.getElementById("content");
+        content.innerHTML = "";
+
+        let visibleCount = 0;
+        let totalPractices = 0;
+
+        const sections =
+          currentSection === "all"
+            ? ["purpose", "environment", "culture", "learning"]
+            : [currentSection];
+
+        sections.forEach((sectionKey) => {
+          const section = data[sectionKey];
+
+          // Add section description
+          if (section.description) {
+            const descDiv = document.createElement("div");
+            descDiv.className =
+              sectionKey === "purpose"
+                ? "section-description purpose-description"
+                : "section-description";
+            descDiv.innerHTML = `
+                        <h3>${section.title}: ${section.subtitle}</h3>
+                        <p>${section.description}</p>
+                    `;
+            content.appendChild(descDiv);
+          }
+
+          section.standards.forEach((standard) => {
+            totalPractices += standard.practices.length;
+
+            if (currentFilter !== "all" && currentFilter !== standard.id) {
+              return;
+            }
+
+            const matchesSearch =
+              searchTerm === "" ||
+              standard.title.toLowerCase().includes(searchTerm) ||
+              standard.subtitle.toLowerCase().includes(searchTerm) ||
+              standard.practices.some(
+                (p) =>
+                  p.title.toLowerCase().includes(searchTerm) ||
+                  p.description.toLowerCase().includes(searchTerm) ||
+                  p.items.some((i) => i.toLowerCase().includes(searchTerm))
+              );
+
+            if (!matchesSearch) {
+              return;
+            }
+
+            visibleCount++;
+
+            const standardDiv = document.createElement("div");
+            standardDiv.className = "standard";
+            const isPurpose = sectionKey === "purpose";
+            const headerGradient = isPurpose
+              ? "background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"
+              : "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);";
+
+            standardDiv.innerHTML = `
+                        <div class="standard-header" onclick="toggleStandard(this)" style="${headerGradient}">
+                            <div>
+                                <h2>${
+                                  standard.title
+                                }<span class="standard-code">${
+              standard.code
+            }</span></h2>
+                                <p style="margin-top: 8px; opacity: 0.95;">${
+                                  standard.subtitle
+                                }</p>
+                            </div>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="standard-body">
+                            ${renderPractices(standard.practices)}
+                        </div>
+                    `;
+            content.appendChild(standardDiv);
+          });
+        });
+
+        if (visibleCount === 0) {
+          content.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        No standards found matching your criteria
+                    </div>
+                `;
+        }
+
+        document.getElementById("visibleCount").textContent = visibleCount;
+        document.getElementById("practiceCount").textContent = totalPractices;
+        updateStandardFilters();
+      }
+
+      function renderPractices(practices) {
+        let practiceNum = 1;
+        return practices
+          .map((practice) => {
+            const hasProgrammeSpecific =
+              practice.programmeSpecific &&
+              practice.programmeSpecific.length > 0;
+
+            let filteredProgrammeSpecific = practice.programmeSpecific || [];
+            if (activeProgrammes.size > 0) {
+              filteredProgrammeSpecific = filteredProgrammeSpecific.filter(
+                (ps) => activeProgrammes.has(ps.programme.toLowerCase())
+              );
+            }
+
+            return `
+                    <div class="practice">
+                        <h3>
+                            <span class="practice-number">${practiceNum++}</span>
+                            ${highlightText(practice.title)}
+                        </h3>
+                        <div class="practice-description">${highlightText(
+                          practice.description
+                        )}</div>
+                        ${practice.items
+                          .map(
+                            (item) => `
+                            <div class="practice-item">${highlightText(
+                              item
+                            )}</div>
+                        `
+                          )
+                          .join("")}
+                        ${
+                          (activeProgrammes.size === 0 &&
+                            hasProgrammeSpecific) ||
+                          filteredProgrammeSpecific.length > 0
+                            ? `
+                            <div class="programme-specific">
+                                <h4>📚 Programme-Specific Requirements</h4>
+                                ${(activeProgrammes.size === 0
+                                  ? practice.programmeSpecific
+                                  : filteredProgrammeSpecific
+                                )
+                                  .map(
+                                    (ps) => `
+                                    <div class="practice-item">
+                                        <span class="programme-tag">${
+                                          ps.programme
+                                        }</span>
+                                        ${highlightText(ps.text)}
+                                    </div>
+                                `
+                                  )
+                                  .join("")}
+                            </div>
+                        `
+                            : ""
+                        }
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function highlightText(text) {
+        if (!searchTerm) return text;
+        const regex = new RegExp(`(${searchTerm})`, "gi");
+        return text.replace(regex, '<span class="highlight">$1</span>');
+      }
+
+      function toggleStandard(header) {
+        header.classList.toggle("expanded");
+        const body = header.nextElementSibling;
+        body.classList.toggle("expanded");
+      }
+
+      function expandAll() {
+        document.querySelectorAll(".standard-header").forEach((header) => {
+          header.classList.add("expanded");
+          header.nextElementSibling.classList.add("expanded");
+        });
+      }
+
+      function collapseAll() {
+        document.querySelectorAll(".standard-header").forEach((header) => {
+          header.classList.remove("expanded");
+          header.nextElementSibling.classList.remove("expanded");
+        });
+      }
+
+      function clearFilters() {
+        searchTerm = "";
+        document.getElementById("searchBox").value = "";
+        currentFilter = "all";
+        activeProgrammes.clear();
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          if (btn.dataset.filter === "all") btn.classList.add("active");
+        });
+
+        document.querySelectorAll(".programme-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        renderContent();
+      }
+
+      function updateStandardFilters() {
+        const filterContainer = document.getElementById("standardFilters");
+        filterContainer.innerHTML =
+          '<button class="filter-btn active" data-filter="all">All Standards</button>';
+
+        const sections =
+          currentSection === "all"
+            ? ["purpose", "environment", "culture", "learning"]
+            : [currentSection];
+
+        sections.forEach((sectionKey) => {
+          const section = data[sectionKey];
+          section.standards.forEach((standard) => {
+            const btn = document.createElement("button");
+            btn.className = "filter-btn";
+            if (currentFilter === standard.id) btn.classList.add("active");
+            btn.dataset.filter = standard.id;
+            btn.textContent = `${standard.title} (${standard.code})`;
+            btn.addEventListener("click", function () {
+              document
+                .querySelectorAll("#standardFilters .filter-btn")
+                .forEach((b) => b.classList.remove("active"));
+              this.classList.add("active");
+              currentFilter = this.dataset.filter;
+              renderContent();
+            });
+            filterContainer.appendChild(btn);
+          });
+        });
+      }
+
+      // Section tabs
+      document.querySelectorAll(".section-tab").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document
+            .querySelectorAll(".section-tab")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          currentSection = this.dataset.section;
+          currentFilter = "all";
+          renderContent();
+        });
+      });
+
+      // Programme filter buttons
+      document.querySelectorAll(".programme-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const programme = this.dataset.programme;
+          if (activeProgrammes.has(programme)) {
+            activeProgrammes.delete(programme);
+            this.classList.remove("active");
+          } else {
+            activeProgrammes.add(programme);
+            this.classList.add("active");
+          }
+          renderContent();
+        });
+      });
+
+      // Search
+      document
+        .getElementById("searchBox")
+        .addEventListener("input", function (e) {
+          searchTerm = e.target.value.toLowerCase();
+          renderContent();
+        });
+
+      // Initial render
+      renderContent();
+    </script>
+  </body>
+</html>
